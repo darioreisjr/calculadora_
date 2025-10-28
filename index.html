@@ -4,47 +4,43 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora moderna e responsiva">
     <title>Calculadora</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="calculator">
+        <div class="calculator__display">
+            <div class="calculator__previous-operand" data-previous-operand></div>
+            <div class="calculator__current-operand" data-current-operand>0</div>
+        </div>
 
-    <div class="main">
+        <div class="calculator__buttons">
+            <button class="calculator__button calculator__button--clear" data-action="clear" aria-label="Limpar">C</button>
+            <button class="calculator__button calculator__button--delete" data-action="delete" aria-label="Apagar">DEL</button>
+            <button class="calculator__button calculator__button--span-2" data-action="divide" aria-label="Dividir">/</button>
 
-        <form action="" name="calculator">
+            <button class="calculator__button calculator__button--number" data-number="7" aria-label="Sete">7</button>
+            <button class="calculator__button calculator__button--number" data-number="8" aria-label="Oito">8</button>
+            <button class="calculator__button calculator__button--number" data-number="9" aria-label="Nove">9</button>
+            <button class="calculator__button calculator__button--operator calculator__button--multiply" data-action="multiply" aria-label="Multiplicar">×</button>
 
-            <input type="text" class="text maincolor" name="text1" disabled>
-            <input type="text" class="text1 maincolor" name="text12" value="C" onclick="location.reload()"> <br>
+            <button class="calculator__button calculator__button--number" data-number="4" aria-label="Quatro">4</button>
+            <button class="calculator__button calculator__button--number" data-number="5" aria-label="Cinco">5</button>
+            <button class="calculator__button calculator__button--number" data-number="6" aria-label="Seis">6</button>
+            <button class="calculator__button calculator__button--operator calculator__button--subtract" data-action="subtract" aria-label="Subtrair">-</button>
 
-            <input type="button" class="num maincolor" name="btn9" value="9" onclick="displaynum(btn9.value)"> 
-            <input type="button" class="num maincolor" name="btn8" value="8" onclick="displaynum(btn8.value)"> 
-            <input type="button" class="num maincolor" name="btn7" value="7" onclick="displaynum(btn7.value)"> 
-            <input type="button" class="num blue" name="addbtn" value="+" onclick="displaynum(addbtn.value)"> <br>
+            <button class="calculator__button calculator__button--number" data-number="1" aria-label="Um">1</button>
+            <button class="calculator__button calculator__button--number" data-number="2" aria-label="Dois">2</button>
+            <button class="calculator__button calculator__button--number" data-number="3" aria-label="Três">3</button>
+            <button class="calculator__button calculator__button--operator calculator__button--add" data-action="add" aria-label="Adicionar">+</button>
 
-            <input type="button" class="num maincolor" name="btn6" value="6" onclick="displaynum(btn6.value)"> 
-            <input type="button" class="num maincolor" name="btn5" value="5" onclick="displaynum(btn5.value)"> 
-            <input type="button" class="num maincolor" name="btn4" value="4" onclick="displaynum(btn4.value)"> 
-            <input type="button" class="num pin" name="subbtn" value="-" onclick="displaynum(subbtn.value)"> <br>
-
-            <input type="button" class="num maincolor" name="btn3" value="3" onclick="displaynum(btn3.value)"> 
-            <input type="button" class="num maincolor" name="btn2" value="2" onclick="displaynum(btn2.value)"> 
-            <input type="button" class="num maincolor" name="btn1" value="1" onclick="displaynum(btn1.value)"> 
-            <input type="button" class="num gre" name="mulbtn" value="*" onclick="displaynum(mulbtn.value)"> <br>
-
-            <input type="button" class="num maincolor" name="dot" value="." onclick="displaynum(dot.value)"> 
-            <input type="button" class="num maincolor" name="btn0" value="0" onclick="displaynum(btn0.value)"> 
-
-            <input type="button" class="num pur" name="eqlbtn" value="=" onclick="text1.value=eval(text1.value)"> 
-            <input type="button" class="num ora" name="divbtn" value="/" onclick="displaynum(divbtn.value)"> <br>
-
-        </form>
-
+            <button class="calculator__button calculator__button--number calculator__button--span-2" data-number="0" aria-label="Zero">0</button>
+            <button class="calculator__button calculator__button--number" data-number="." aria-label="Ponto decimal">.</button>
+            <button class="calculator__button calculator__button--equals" data-action="equals" aria-label="Igual">=</button>
+        </div>
     </div>
 
     <script src="script.js"></script>
-    
 </body>
-
-
-
 </html>

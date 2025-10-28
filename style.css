@@ -1,71 +1,285 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
+/**
+ * Variáveis CSS - Centralizando cores e valores reutilizáveis
+ */
+:root {
+    /* Cores principais */
+    --color-bg: #000000;
+    --color-display-bg: #180e10;
+    --color-button-default: #180e10;
+    --color-button-text: #d2ffff;
+
+    /* Cores dos operadores */
+    --color-add: #7a70f4;
+    --color-subtract: #f8a0fc;
+    --color-multiply: #1bec65;
+    --color-divide: #fcb707;
+    --color-equals: #a279f4;
+    --color-clear: #ff5757;
+    --color-delete: #ff9557;
+
+    /* Sombras e efeitos */
+    --shadow-default: 0 4px 15px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.4);
+    --shadow-active: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    /* Dimensões */
+    --button-size: 70px;
+    --border-radius: 15px;
+    --gap: 12px;
+
+    /* Transições */
+    --transition-default: all 0.2s ease;
+}
+
+/**
+ * Reset e estilos base
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: black;
-}
-
-input {
-    color: #d2ffff;
-    padding: 17px;
-    outline: none;
-    font-size: 30px;
+    background: var(--color-bg);
     font-family: 'Bebas Neue', cursive;
-    border-radius: 25%;
+    padding: 20px;
 }
 
-.num {
-    width: 64px;
-    height: 67px;
+/**
+ * Container principal da calculadora
+ */
+.calculator {
+    background: var(--color-display-bg);
+    border-radius: calc(var(--border-radius) * 2);
+    padding: 25px;
+    box-shadow: var(--shadow-default);
+    max-width: 350px;
+    width: 100%;
 }
 
-.text {
-    width: 160px;
-    height: 26px;
-    border-radius: 22px;
-    letter-spacing: 5px;
-    text-align: center;
-    margin-bottom: 12px;
+/**
+ * Display da calculadora
+ */
+.calculator__display {
+    background: var(--color-display-bg);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: var(--gap);
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    word-wrap: break-word;
+    word-break: break-all;
+    border: 2px solid rgba(210, 255, 255, 0.1);
 }
 
-.text1 {
-    width: 24px;
-    height: 26px;
-    border-radius: 50%;
-    letter-spacing: 5px;
-    text-align: center;
-    margin-bottom: 12px;
+.calculator__previous-operand {
+    color: rgba(210, 255, 255, 0.5);
+    font-size: 20px;
+    min-height: 25px;
+    text-align: right;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.calculator__current-operand {
+    color: var(--color-button-text);
+    font-size: 40px;
+    text-align: right;
+    letter-spacing: 3px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/**
+ * Grid de botões
+ */
+.calculator__buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+}
+
+/**
+ * Estilos base dos botões
+ */
+.calculator__button {
+    background: var(--color-button-default);
+    color: var(--color-button-text);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 28px;
+    font-family: 'Bebas Neue', cursive;
     cursor: pointer;
+    height: var(--button-size);
+    letter-spacing: 2px;
+    transition: var(--transition-default);
+    box-shadow: var(--shadow-default);
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
 }
 
-.main {
-    display: inline-block;
+.calculator__button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    filter: brightness(1.2);
 }
 
-.maincolor {
-    background: #180e10;
+.calculator__button:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-active);
+    filter: brightness(0.9);
 }
 
-.blue {
-    background-color:#7a70f4 ;
+.calculator__button:focus {
+    outline: 2px solid var(--color-button-text);
+    outline-offset: 2px;
 }
 
-.pin {
-    background-color: #f8a0fc;
+/**
+ * Variações de botões - Cores dos operadores
+ */
+.calculator__button--add {
+    background: var(--color-add);
 }
 
-.gre {
-    background-color: #1bec65;
+.calculator__button--subtract {
+    background: var(--color-subtract);
 }
 
-.pur {
-    background-color: #a279f4;
+.calculator__button--multiply {
+    background: var(--color-multiply);
 }
 
-.ora {
-    background-color: #fcb707;
+.calculator__button--divide {
+    background: var(--color-divide);
+}
+
+.calculator__button--equals {
+    background: var(--color-equals);
+    font-size: 35px;
+}
+
+.calculator__button--clear {
+    background: var(--color-clear);
+    font-size: 24px;
+}
+
+.calculator__button--delete {
+    background: var(--color-delete);
+    font-size: 20px;
+}
+
+/**
+ * Botões que ocupam 2 colunas
+ */
+.calculator__button--span-2 {
+    grid-column: span 2;
+}
+
+/**
+ * Animação de entrada
+ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calculator {
+    animation: fadeIn 0.5s ease;
+}
+
+/**
+ * Responsividade para telas pequenas
+ */
+@media (max-width: 400px) {
+    :root {
+        --button-size: 60px;
+        --gap: 10px;
+    }
+
+    .calculator {
+        padding: 20px;
+    }
+
+    .calculator__current-operand {
+        font-size: 32px;
+    }
+
+    .calculator__previous-operand {
+        font-size: 18px;
+    }
+
+    .calculator__button {
+        font-size: 24px;
+    }
+}
+
+/**
+ * Responsividade para telas muito pequenas
+ */
+@media (max-width: 320px) {
+    :root {
+        --button-size: 50px;
+        --gap: 8px;
+    }
+
+    .calculator__button {
+        font-size: 20px;
+    }
+
+    .calculator__current-operand {
+        font-size: 28px;
+    }
+}
+
+/**
+ * Modo escuro melhorado (para sistemas com preferência)
+ */
+@media (prefers-color-scheme: dark) {
+    /* Já está em modo escuro por padrão */
+}
+
+/**
+ * Modo de alto contraste
+ */
+@media (prefers-contrast: high) {
+    .calculator__button {
+        border: 2px solid var(--color-button-text);
+    }
+
+    .calculator__display {
+        border-width: 3px;
+    }
+}
+
+/**
+ * Redução de movimento para acessibilidade
+ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
